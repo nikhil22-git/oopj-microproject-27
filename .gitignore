@@ -1,0 +1,13 @@
+# Compiled Java files
+*.class
+out/
+bin/
+
+# IDE folders
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store

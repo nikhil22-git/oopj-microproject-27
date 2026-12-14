@@ -1,0 +1,46 @@
+=== Rectangle Operations (Statement 27) ===
+
+--- Rectangles created ---
+r1 = Rectangle[4.0 x 6.0, area = 24.0]
+r2 = Rectangle[3.0 x 8.0, area = 24.0]
+r3 = Rectangle[4.0 x 6.0, area = 24.0]
+r4 = Rectangle[10.0 x 5.0, area = 50.0]
+r5 = Rectangle[6.0 x 4.0, area = 24.0]
+
+--- Test 1: same area, different sides ---
+Comparing r1 Rectangle[4.0 x 6.0, area = 24.0]  with  r2 Rectangle[3.0 x 8.0, area = 24.0]
+  Equal area?      true
+  Identical size?  false
+  Larger one:      r1 Rectangle[4.0 x 6.0, area = 24.0]
+
+--- Test 2: identical rectangles ---
+Comparing r1 Rectangle[4.0 x 6.0, area = 24.0]  with  r3 Rectangle[4.0 x 6.0, area = 24.0]
+  Equal area?      true
+  Identical size?  true
+  Larger one:      r1 Rectangle[4.0 x 6.0, area = 24.0]
+
+--- Test 3: clearly different sizes ---
+Comparing r1 Rectangle[4.0 x 6.0, area = 24.0]  with  r4 Rectangle[10.0 x 5.0, area = 50.0]
+  Equal area?      false
+  Identical size?  false
+  Larger one:      r4 Rectangle[10.0 x 5.0, area = 50.0]
+
+--- Test 4: rotated rectangle (4x6 vs 6x4) ---
+Comparing r1 Rectangle[4.0 x 6.0, area = 24.0]  with  r5 Rectangle[6.0 x 4.0, area = 24.0]
+  Equal area?      true
+  Identical size?  false
+  Larger one:      r1 Rectangle[4.0 x 6.0, area = 24.0]
+
+--- Test 5: largest among all five ---
+Largest rectangle overall: Rectangle[10.0 x 5.0, area = 50.0]
+
+--- Edge case 1: comparing with null ---
+r1.hasEqualArea(null) = false
+r1.isIdentical(null)  = false
+r1.larger(null)       = Rectangle[4.0 x 6.0, area = 24.0]
+
+--- Edge case 2: invalid dimensions ---
+Error caught: Length and breadth must be greater than 0 (got -3.0 x 5.0)
+
+--- Edge case 3: equal areas, larger() returns the first one ---
+r1.larger(r2) is r1? true
